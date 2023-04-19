@@ -38,7 +38,7 @@ At the core of Bulbthings' data model is the concept of `entities`. Entities are
 }
 ```
 
-# Entity types
+## Entity types
 
 Every entity must belong to a category. In Bulbthings, these categories are called `entity types`. Entity types are like any other API resources and can be created/updated/deleted dynamically.
 
@@ -54,7 +54,7 @@ Every entity must belong to a category. In Bulbthings, these categories are call
 }
 ```
 
-## Public entity types
+### Public entity types
 
 To simplify the user and developer experience, some basic entity types are already present in the database and are public and shared by all the workspaces. These core entity types include `asset`, `user`, `contract` and more. Public entity types have a null `companyId` field.
 
@@ -104,3 +104,31 @@ The `schema` property of an attribute type is a object containing a [JSON Schema
 ## Measurements
 
 TODO
+
+# Associations
+
+In our data model, entities are often linked together. For example, you might want to link an `asset` entity to a `user` entity to indicate that a person is currently using the asset. Also, you might want to link the asset to an `organisation` entity to record the fact that it is assigned to a physical location.
+
+`Association` are these links between entities. They are *directional* links between a `source` entity and a `target` entity:
+
+```JSON
+{
+  "id": "46a5f870-3a4c-4071-a6d1-d9bff54b68a1",
+  "companyId": "abe3017e-6c0e-466d-99c9-9c58d4d0d90c",
+  "associationTypeId": "assetsAssignedToUsers",
+  "sourceEntityId": "b5e0e178-97f9-45e3-a222-624b81dbb63e",
+  "targetEntityId": "0e24c7f7-db08-4cb5-a900-67d44134d94f",
+  "period": {
+    "from": "2022-09-08T14:26:04.017Z",
+    "to": "2022-09-19T13:40:59.267Z",
+    "bounds": "[)"
+  },
+  "ratio": "1",
+  "accountId": "b880ee86-17c3-4a07-9ff9-a51e8aadeca6",
+  "quantity": 3,
+  "createdAt": "2022-09-08T14:26:04.503Z",
+  "updatedAt": "2022-09-19T14:08:15.347Z"
+}
+```
+
+
