@@ -131,4 +131,30 @@ In our data model, entities are often linked together. For example, you might wa
 }
 ```
 
+## Association types
+
+Just like entity types, association types are objects that describe the possible types of associations, mainly what kind of `source` entity type can be linked to a given `target` entity type:
+
+```JSON
+{
+  "id": "assetsAssignedToUsers",
+  "companyId": null,
+  "sourceEntityTypeId": "asset",
+  "targetEntityTypeId": "user",
+  "sourceIsShared": true,
+  "targetIsShared": true,
+  "meta": {
+    "category": "Assignment",
+    "hasPeriod": true,
+    "hasQuantity": true,
+    "displayInList": true,
+    "displayInCalendar": true,
+    "sourceActionLabel": "Assign to person",
+    "targetActionLabel": "Assign an asset",
+    "isImportantForSource": true,
+    "isImportantForTarget": true
+  }
+}
+```
+
 
