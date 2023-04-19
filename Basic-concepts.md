@@ -54,7 +54,53 @@ Every entity must belong to a category. In Bulbthings, these categories are call
 }
 ```
 
-### Public entity types
+## Public entity types
 
 To simplify the user and developer experience, some basic entity types are already present in the database and are public and shared by all the workspaces. These core entity types include `asset`, `user`, `contract` and more. Public entity types have a null `companyId` field.
 
+# Attributes
+
+A very important property of entities is the `attributes` property. It is an object than can hold multiple fields and values for a given entity. For example:
+
+```JSON
+{
+    "make": "Test",
+    "assetStatus": "Active",
+    "purchasePrice": {
+      "EUR": 673.26,
+      "GBP": 568.06716456
+    }
+}
+```
+
+Every key of that object is a property type. In Bulbthings, these are called `attribute types`.
+
+## Attribute types
+
+Attribute types are the fields that can be added to entities in order to describe them. Like all the other resources, they can be created, modified and deleted dynamically through the API, for example:
+
+```JSON
+{
+  "companyId": "dcf748f4-84c2-42b8-8168-aa247e6aa103",
+  "schema": {
+    "type": "number",
+    "title": "Custom length property",
+    "display": {
+      "icon": { "fontAwesome": "ruler" },
+      "numberFormat": {
+        "maximumFractionDigits": 3,
+        "minimumFractionDigits": 2
+      }
+    }
+  },
+  "unitId": "cm"
+}
+```
+
+### Schema
+
+The `schema` property of an attribute type is a object containing a [JSON Schema](https://json-schema.org/understanding-json-schema/). JSON schemas allow Bulbthings to describe and validate the values that are accepted for an attribute type. For example, inserting the value `"Test"` will fail for the above property because it doesn't match the `"type": "number"` condition of the schema.
+
+## Measurements
+
+TODO
