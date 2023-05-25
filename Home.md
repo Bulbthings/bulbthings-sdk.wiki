@@ -1,2 +1,2 @@
 
-![API-Cheat-Sheet](https://github.com/Bulbthings/bulbthings-sdk/assets/3389712/8dab5000-fef8-48b1-b7fb-e49c01537ee2)
+![API-Cheat-Sheet](https://github.com/Bulbthings/bulbthings-sdk/assets/3389712/31bbd9c5-88da-4330-9a5f-5d2eda5a493d)
